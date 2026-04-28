@@ -1,0 +1,139 @@
+/* ===========================================
+   QTEQPID SLIDES — VIEWPORT BASE STYLES
+   Include the FULL contents of this file in every presentation.
+   These ensure slides fit exactly in the viewport on all devices.
+   =========================================== */
+
+/* 1. Box sizing reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* 2. Lock html/body to viewport, no overflow */
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font);
+  background: var(--bg-white);  /* Matches theme — #fff for Light, #1A1A1A for Dark */
+}
+
+/* 3. Deck container — clips everything to the viewport */
+.deck {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh; /* Dynamic viewport height — avoids mobile browser chrome offset */
+  position: relative;
+  overflow: hidden;
+}
+
+/* 4. Each slide = exact viewport height, stacked absolutely */
+/* Navigation is driven by .active class (NOT scroll-snap) */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden; /* CRITICAL: Prevent any overflow */
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.42s ease-out, transform 0.42s var(--ease-out-expo);
+  pointer-events: none; /* Non-active slides don't intercept clicks */
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* 5. Optional .slide-content wrapper for content slides */
+/* Adds a second overflow guard and centers content */
+.slide-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-height: 100%;
+  overflow: hidden;
+  padding: var(--slide-padding);
+}
+
+/* 6. Image constraints — never overflow a slide */
+img, .slide-image {
+  max-width: 100%;
+  max-height: min(50vh, 400px);
+  object-fit: contain;
+}
+
+.slide-image {
+  border-radius: 12px; /* qteqpid signature rounded corners */
+}
+
+.slide-image.screenshot {
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.slide-image.logo {
+  max-height: min(30vh, 200px);
+}
+
+/* 7. Grid auto-fit for feature/card layouts */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+/* ===========================================
+   RESPONSIVE BREAKPOINTS
+   =========================================== */
+
+/* Short viewports (e.g., laptops in 900px height, tablets landscape) */
+@media (max-height: 700px) {
+  :root {
+    --slide-padding: clamp(0.75rem, 3vw, 40px);
+    --h1-size: clamp(28px, 4vw, 52px);
+    --h2-size: clamp(22px, 3vw, 40px);
+  }
+}
+
+/* Compact (e.g., 13" laptop, presentation mode with browser chrome visible) */
+@media (max-height: 600px) {
+  :root {
+    --slide-padding: clamp(0.5rem, 2.5vw, 28px);
+    --h1-size: clamp(24px, 3.5vw, 40px);
+  }
+  /* Quote icon shrinks to save space */
+  .quote-slide .quote-icon { width: 36px; height: 36px; font-size: 16px; margin-bottom: 16px; }
+  /* Hide non-essential decorative elements */
+  .decorative { display: none; }
+}
+
+/* Landscape phone / very compact */
+@media (max-height: 500px) {
+  :root {
+    --slide-padding: clamp(0.4rem, 2vw, 20px);
+    --h1-size: clamp(20px, 3vw, 32px);
+  }
+}
+
+/* Narrow viewports (phone portrait) */
+@media (max-width: 600px) {
+  :root {
+    --h1-size: clamp(24px, 7vw, 48px);
+    --h2-size: clamp(20px, 5vw, 36px);
+  }
+  /* Stack grids vertically on narrow screens */
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* ===========================================
+   REDUCED MOTION
+   Respect user accessibility preferences
+   =========================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.2s !important;
+  }
+}
